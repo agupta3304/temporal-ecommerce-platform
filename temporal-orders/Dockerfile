@@ -1,3 +1,4 @@
+# Multi-stage image: install exact dependencies and compile TypeScript in the build stage; copy only production dependencies and compiled JavaScript into the smaller runtime stage. The container runs as the non-root node user.
 ﻿FROM node:22-bookworm-slim AS build
 
 WORKDIR /app
