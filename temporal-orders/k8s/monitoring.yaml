@@ -1,0 +1,62 @@
+# For kube-prometheus-stack installed as release "monitoring". Apply with: kubectl apply -f k8s/monitoring.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: temporal-orders-workers
+  namespace: monitoring
+  labels: { release: monitoring }
+spec:
+  namespaceSelector: { matchNames: [temporal-orders] }
+  selector:
+    matchExpressions: [{ key: app, operator: In, values: [order-worker, notification-worker] }]
+  podMetricsEndpoints: [{ port: metrics }]
+---
+# Temporal Server pods. Check the label and port name with scripts/discover.ps1.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: temporal-server
+  namespace: monitoring
+  labels: { release: monitoring }
+spec:
+  namespaceSelector: { matchNames: [temporal-scaling1] }
+  selector: { matchLabels: { app.kubernetes.io/name: temporal } }
+  podMetricsEndpoints: [{ port: metrics }]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: temporal-orders-alerts
+  namespace: monitoring
+  labels: { release: monitoring }
+spec:
+  groups:
+    - name: temporal-orders
+      rules:
+        - alert: ActivityScheduleToStartHigh
+          expr: histogram_quantile(0.95, sum by (le, task_queue) (rate(temporal_activity_schedule_to_start_latency_bucket[5m]))) > 1000
+          for: 5m
+          annotations: { summary: "Tasks wait over 1s on {{ $labels.task_queue }}: add worker capacity or check dependencies" }
+        - alert: WorkerSlotsExhausted
+          expr: min by (pod, worker_type) (temporal_worker_task_slots_available) == 0
+          for: 5m
+          annotations: { summary: "No free {{ $labels.worker_type }} slots on {{ $labels.pod }}" }
+        - alert: TemporalPersistenceSlow
+          expr: histogram_quantile(0.95, sum by (le) (rate(persistence_latency_bucket[5m]))) > 0.5
+          for: 10m
+          annotations: { summary: "Persistence p95 above 500ms" }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: temporal-orders-dashboard
+  namespace: monitoring
+  labels: { grafana_dashboard: "1" }
+data:
+  temporal-orders.json: |
+    {"title":"Temporal Orders","uid":"temporal-orders","schemaVersion":39,"time":{"from":"now-1h","to":"now"},"panels":[
+     {"id":1,"type":"timeseries","title":"Activity schedule-to-start p95 (ms)","gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"expr":"histogram_quantile(0.95, sum by (le,task_queue) (rate(temporal_activity_schedule_to_start_latency_bucket[5m])))"}]},
+     {"id":2,"type":"timeseries","title":"Free task slots","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"sum by (worker_type) (temporal_worker_task_slots_available)"}]},
+     {"id":3,"type":"timeseries","title":"Server requests per second","gridPos":{"h":8,"w":12,"x":0,"y":8},"targets":[{"expr":"sum by (service_name) (rate({__name__=~\"service_requests(_total)?\"}[5m]))"}]},
+     {"id":4,"type":"timeseries","title":"Persistence latency p95 (s)","gridPos":{"h":8,"w":12,"x":12,"y":8},"targets":[{"expr":"histogram_quantile(0.95, sum by (le,operation) (rate(persistence_latency_bucket[5m])))"}]}
+    ]}

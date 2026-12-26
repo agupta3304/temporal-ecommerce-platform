@@ -1,0 +1,24 @@
+# Mock of the order API, used only during load tests.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: mock-api }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: mock-api } }
+  template:
+    metadata: { labels: { app: mock-api } }
+    spec:
+      containers:
+        - name: mock-api
+          image: temporal-orders:1.0.0
+          command: ["node", "lib/mock-api.js"]
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 1Gi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: mock-api }
+spec:
+  selector: { app: mock-api }
+  ports: [{ port: 8186 }]

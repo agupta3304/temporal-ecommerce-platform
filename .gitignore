@@ -1,0 +1,38 @@
+﻿# Secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.template
+**/.env
+**/.env.*
+**/!.env.example
+
+# Java / Maven
+**/target/
+**/.classpath
+**/.project
+**/.settings/
+
+# Node / React / Temporal
+**/node_modules/
+**/build/
+**/coverage/
+**/lib/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# IDE and OS files
+.metadata/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local backups and assessment documents
+*.zip
+*Assessment*.pdf
+
+!**/.env.example

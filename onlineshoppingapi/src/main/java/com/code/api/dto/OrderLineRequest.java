@@ -1,0 +1,10 @@
+package com.code.api.dto;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+public record OrderLineRequest(
+        @NotNull Integer itemId,
+        @Min(1) @Max(99) int quantity) {
+}
