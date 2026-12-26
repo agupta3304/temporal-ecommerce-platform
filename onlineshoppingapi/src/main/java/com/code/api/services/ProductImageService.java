@@ -47,8 +47,7 @@ public class ProductImageService {
             image.setImageName(safeName(file.getOriginalFilename()));
             image.setImageType(contentType.toLowerCase());
             image.setImageData(file.getBytes());
-            image.setPrimaryImage(!imageRepository.existsById(-1L)
-                && imageRepository.findFirstByItem_ItemIdAndPrimaryImageTrue(itemId).isEmpty());
+            image.setPrimaryImage(imageRepository.findFirstByItem_ItemIdAndPrimaryImageTrue(itemId).isEmpty());
             return toResponse(imageRepository.save(image));
         } catch (java.io.IOException ex) {
             throw new IllegalArgumentException("Unable to read the uploaded image.", ex);
@@ -95,7 +94,7 @@ public class ProductImageService {
 
     private ProductImageResponse toResponse(ProductImage image) {
         return new ProductImageResponse(image.getImageId(), image.getImageName(),
-            image.getImageType(), image.isPrimaryImage(), "/api/item/images/" + image.getImageId());
+            image.getImageType(), image.isPrimaryImage(), "/item/images/" + image.getImageId());
     }
 
     private String safeName(String original) {
