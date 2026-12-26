@@ -1,3 +1,5 @@
+<!-- Project overview and quick-start guide. The TypeScript gateway connects the Spring Boot API to Temporal; workers execute durable workflow tasks. The full student walkthrough and operational details live in docs/GUIDE.md. -->
+
 # Temporal Orders (TypeScript)
 
 Durable payment workflow for `onlineshoppingapi`, running on an existing Temporal cluster.
