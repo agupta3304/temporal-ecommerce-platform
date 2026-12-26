@@ -1,3 +1,4 @@
+// Client-side operations used by the gateway and test programs. Connects to the configured Temporal namespace, starts one workflow per order ID, sends payment confirmations/Signals/cancellation Updates, and queries current order status.
 import { Client, Connection } from '@temporalio/client';
 import { connectionOptions, namespace, PAYMENT_QUEUE, workflowId } from './shared';
 import { cancelOrder, confirmPayment, getStatus, orderPaymentWorkflow, paymentCaptured } from './workflows';
