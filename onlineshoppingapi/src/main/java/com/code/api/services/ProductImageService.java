@@ -7,6 +7,8 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 
 import com.code.api.customexception.ResourceNotFoundException;
 import com.code.api.dto.ProductImageResponse;
@@ -35,11 +37,11 @@ public class ProductImageService {
     public ProductImageResponse upload(int itemId, MultipartFile file) {
         Item item = itemRepository.findById(itemId)
             .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + itemId));
-        if (file == null || file.isEmpty()) throw new IllegalArgumentException("Please select an image.");
-        if (file.getSize() > MAX_IMAGE_SIZE) throw new IllegalArgumentException("Image must be 5 MB or smaller.");
+        if (file == null || file.isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Please select an image.");
+        if (file.getSize() > MAX_IMAGE_SIZE) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Image must be 5 MB or smaller.");
         String contentType = file.getContentType();
         if (contentType == null || !ALLOWED_TYPES.contains(contentType.toLowerCase())) {
-            throw new IllegalArgumentException("Only JPEG, PNG, GIF and WebP images are allowed.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only JPEG, PNG, GIF and WebP images are allowed.");
         }
         try {
             ProductImage image = new ProductImage();
@@ -50,7 +52,7 @@ public class ProductImageService {
             image.setPrimaryImage(imageRepository.findFirstByItem_ItemIdAndPrimaryImageTrue(itemId).isEmpty());
             return toResponse(imageRepository.save(image));
         } catch (java.io.IOException ex) {
-            throw new IllegalArgumentException("Unable to read the uploaded image.", ex);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unable to read the uploaded image.", ex);
         }
     }
 
