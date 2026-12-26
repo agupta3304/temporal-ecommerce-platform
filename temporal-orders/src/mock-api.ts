@@ -1,3 +1,4 @@
+// Local/test-only stand-in for Spring Boot internal payment endpoints. It stores synthetic order states in memory and simulates successful, rejected and reconciled payments; it does not contact Razorpay or persist production data.
 // Stand-in for the Spring Boot internal endpoints: for tests and load tests only. No real payments.
 import { createServer } from 'node:http';
 
