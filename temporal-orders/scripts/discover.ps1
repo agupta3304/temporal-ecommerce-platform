@@ -1,3 +1,4 @@
+# Read-only cluster discovery helper. Captures node, workload, Service, ConfigMap and Helm information to cluster-config for inspection. Treat these exports as sensitive: ConfigMaps and Helm values can contain credentials.
 # Read-only. Shows the cluster and saves its current configuration to .\cluster-config
 kubectl config use-context kind-temporal-scaling1
 New-Item -ItemType Directory -Force cluster-config | Out-Null
