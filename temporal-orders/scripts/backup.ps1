@@ -1,3 +1,4 @@
+# Export both Temporal persistence and Visibility databases from the selected PostgreSQL Pod, then copy dump files to a timestamped local folder. Run with a database user that has dump permissions; test restore procedures separately.
 # Backs up both Temporal databases. Usage: ./scripts/backup.ps1 -Pod <postgres-pod> -Namespace <ns> -User <db-user>
 param([Parameter(Mandatory)][string]$Pod, [string]$Namespace = "temporal-scaling1", [string]$User = "temporal")
 $ErrorActionPreference = "Stop"
