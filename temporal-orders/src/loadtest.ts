@@ -1,3 +1,4 @@
+// Generates concurrent synthetic order workflows and reports throughput and latency percentiles. Point ORDER_API_URL at the mock API; do not run this test against real payment endpoints. Arguments: total order count and concurrent virtual users.
 // Usage: node lib/loadtest.js <totalOrders> <concurrency>   (mock API only, never real Razorpay)
 import { createOrderClient } from './client';
 
