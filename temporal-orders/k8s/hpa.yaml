@@ -1,3 +1,4 @@
+# Horizontal Pod Autoscaler for the order worker. Requires Metrics Server and CPU requests on target Pods. CPU utilization is measured relative to requests; this does not directly measure Temporal task backlog or downstream database/payment bottlenecks.
 # Needs Metrics Server.
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
