@@ -1,7 +1,7 @@
 
 @echo off
 setlocal
-
+set KUBECONFIG=C:\Users\agupt\.kube\config
 set KIND=C:\Tools\kind.exe
 set CLUSTER=temporal-scaling1
 set NAMESPACE=temporal-orders
