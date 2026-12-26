@@ -99,7 +99,7 @@ public class ProductImageService {
 
     private String safeName(String original) {
         if (original == null || original.isBlank()) return "product-image";
-        String name = original.replaceAll("[\\\\/\\\\r\\\\n]", "_");
+        String name = original.replace('/', '_').replace('\\\\', '_').replace('\\r', '_').replace('\\n', '_');
         return name.length() > 255 ? name.substring(name.length() - 255) : name;
     }
 }
