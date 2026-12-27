@@ -95,8 +95,13 @@ public class ProductImageService {
     }
 
     private ProductImageResponse toResponse(ProductImage image) {
-        return new ProductImageResponse(image.getImageId(), image.getImageName(),
-            image.getImageType(), image.isPrimaryImage(), "/item/images/" + image.getImageId());
+        return new ProductImageResponse(
+            image.getImageId(),
+            image.getImageName(),
+            image.getImageType(),
+            image.isPrimaryImage(),
+            "/home/images/" + image.getImageId()
+        );
     }
 
     private String safeName(String original) {

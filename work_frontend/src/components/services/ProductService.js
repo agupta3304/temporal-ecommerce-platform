@@ -3,6 +3,7 @@ const BASE = '/item';
 const BASE1 = '/home/item';
 
 export const getHomeItems = () => api.get(BASE1);
+export const getHomeItemImages = (itemId) => api.get(`${BASE1}/${itemId}/images`);
 export const getItems = () => api.get(BASE);
 export const getItemById = (id) => api.get(`${BASE}/${id}`);
 export const createItem = (item) => api.post(BASE, item);
