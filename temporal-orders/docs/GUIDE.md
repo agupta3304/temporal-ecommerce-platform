@@ -1,3 +1,5 @@
+<!-- Teaching guide for the nine modules. Commands and examples are tied to this repository's queues, services, namespaces and scripts; verify live cluster names before running operational commands. -->
+
 # Course guide: nine modules on this project
 
 Commands assume Temporal is in namespace `temporal-scaling1` with deployments named `temporal-frontend`, `temporal-history`, `temporal-matching`, `temporal-worker`. Confirm with `scripts/discover.ps1`. `temporal` CLI commands need `kubectl -n temporal-scaling1 port-forward svc/temporal-frontend 7233`.

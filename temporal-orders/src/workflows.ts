@@ -1,3 +1,4 @@
+// Durable order-payment orchestration. Workflow code must remain deterministic: use Activities for network/database side effects and Temporal timers/conditions for waiting. Defines Update, Signal and Query contracts, serializes concurrent state transitions, reconciles uncertain payments before cancellation/expiry, and sends confirmation on a separate queue.
 import { allHandlersFinished, condition, defineQuery, defineSignal, defineUpdate, log, proxyActivities, setHandler } from '@temporalio/workflow';
 import type * as activities from './activities';
 import { NOTIFY_QUEUE, type OrderStatus } from './shared';

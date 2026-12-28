@@ -1,3 +1,4 @@
+# Docker build context exclusions: keep local dependencies, compiled output, Git metadata and secrets out of the image. The example env file is intentionally allowed.
 ﻿node_modules/
 lib/
 .git/

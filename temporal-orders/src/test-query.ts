@@ -1,3 +1,4 @@
+// Query demonstration: connect to Temporal, read an existing workflow's current OrderStatus without changing workflow state, print the result, and close the client connection. Change orderId to an existing execution when testing.
 import { createOrderClient } from './client';
 
 async function main() {

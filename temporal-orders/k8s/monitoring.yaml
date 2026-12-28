@@ -1,3 +1,4 @@
+# Prometheus Operator resources for scraping Temporal workers/server, defining operational alerts and provisioning a Grafana dashboard. Confirm monitoring namespace, release label, Pod labels, metric port names and metric names before applying.
 # For kube-prometheus-stack installed as release "monitoring". Apply with: kubectl apply -f k8s/monitoring.yaml
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor

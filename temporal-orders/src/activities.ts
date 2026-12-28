@@ -1,3 +1,4 @@
+// Activities are the side-effect boundary: they call the Spring Boot internal payment/order API. Keep payment credentials and database access in Spring Boot, not in workflow code. Configure ORDER_API_URL and INTERNAL_TOKEN through the runtime environment.
 import { ApplicationFailure, log } from '@temporalio/activity';
 import type { OrderStatus } from './shared';
 

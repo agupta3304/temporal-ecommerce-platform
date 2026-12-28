@@ -1,3 +1,4 @@
+# Build the Temporal TypeScript image, load it into the selected Kind cluster, create/update the namespace Secret, apply worker/gateway resources, discover the Temporal Frontend Service and patch its DNS address. The supplied token must match Spring Boot INTERNAL_TOKEN; never commit or expose it.
 param([Parameter(Mandatory)][string]$InternalToken)   # same value as INTERNAL_TOKEN in the Spring Boot .env
 $ErrorActionPreference = "Stop"
 function Check { if ($LASTEXITCODE -ne 0) { throw "Previous command failed" } }

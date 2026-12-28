@@ -1,3 +1,4 @@
+# Deploys the existing Spring Boot ecommerce API and React storefront into temporal-orders. Database and payment credentials are read from Kubernetes Secrets; non-sensitive service URLs are configured separately. The API reaches the TypeScript Temporal gateway through its ClusterIP Service.
 ﻿apiVersion: apps/v1
 kind: Deployment
 metadata:

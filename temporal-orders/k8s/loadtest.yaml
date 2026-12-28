@@ -1,3 +1,4 @@
+# Isolated mock payment/order API used only for load testing. It simulates the internal API contract and must not be configured to call a live payment provider.
 # Mock of the order API, used only during load tests.
 apiVersion: apps/v1
 kind: Deployment

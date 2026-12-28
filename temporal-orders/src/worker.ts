@@ -1,3 +1,4 @@
+// Worker process entry point. Connects to the configured Temporal namespace and polls either the payment queue (including workflow code) or notification queue (rate-limited Activity execution). Run separate processes/Deployments with WORKER_ROLE to isolate workloads.
 import { NativeConnection, Runtime, Worker } from '@temporalio/worker';
 import * as activities from './activities';
 import { connectionOptions, namespace, NOTIFY_QUEUE, PAYMENT_QUEUE } from './shared';

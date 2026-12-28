@@ -1,3 +1,4 @@
+// End-to-end integration test: starts a mock Spring Boot-compatible API and Temporal Workers, then exercises waiting tasks, payment confirmation, webhook Signals, expiry/reconciliation, cancellation races, worker restarts and notification backlog recovery. Uses mock payment IDs only.
 // Needs a Temporal server. Starts its own mock API and workers.
 import assert from 'node:assert';
 import { NativeConnection, Worker } from '@temporalio/worker';

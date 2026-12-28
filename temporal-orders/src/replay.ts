@@ -1,3 +1,4 @@
+// Workflow history compatibility check. Replays a previously exported Temporal history against current workflow code; replay failures can reveal non-deterministic code changes. Usage: node lib/replay.js <history.json>.
 // Usage: node lib/replay.js history.json   Fails if the current workflow code cannot replay that history.
 import { readFileSync } from 'node:fs';
 import { Worker } from '@temporalio/worker';

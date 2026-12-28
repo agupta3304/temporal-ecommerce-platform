@@ -1,3 +1,4 @@
+// Authenticated HTTP adapter between Spring Boot and the Temporal TypeScript SDK. Validates the shared internal token, exposes health/status/start/confirm/captured/cancel routes, and translates HTTP requests into Client calls. Keep this service private to the application network.
 // Small HTTP front door so the Java API can reach Temporal through the TypeScript SDK.
 import { timingSafeEqual } from 'node:crypto';
 import { hostname } from 'node:os';

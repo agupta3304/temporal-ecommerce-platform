@@ -1,3 +1,4 @@
+# Kubernetes resources for the Temporal application components: payment worker, notification worker and HTTP gateway. ConfigMap holds non-secret settings; the matching Secret supplies the internal authentication token. Deployments define replicas, probes, resource requests/limits and rollout behavior; PDBs protect availability during voluntary disruptions; the Service exposes the gateway inside the namespace.
 ﻿apiVersion: v1
 kind: ConfigMap
 metadata:
